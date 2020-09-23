@@ -1,7 +1,11 @@
-## mybatis-plus-plus是如何生成SQL(-)
+## mybatis-plus-plus是如何生成SQL(一)
+
+
+
 ### mybatis-plus-plus如何获取查询的表名、列名
 
-按照使用mybatis-plus的使用方式，定义了一个Query对象，这个对象构造器需要传一个Class对象，这个Class就是后面返回结果的类型，同时，如果没有指定查询column，就会按照这个Class所有的field进行查询。同时需要指出，如果是多表查询的结果对象，需要在每个字段上使用@TableName指定表名。
+
+我按照使用mybatis-plus的使用方式，定义了一个Query对象，这个对象构造器需要传一个Class对象，这个Class就是后面返回结果的类型，同时，如果没有指定查询column，就会按照这个Class所有的field进行查询。同时需要指出，如果是多表查询的结果对象，需要在每个字段上使用@TableName指定表名。
 
 
 
@@ -42,8 +46,6 @@ mpp和mybatis-plus一样，都是通过解析Lambda表达式来获取column。
 
 具体的方法是通过SerializedLambda来获取Lambda双冒号表达式中的方法名，类名，调用类名等信息。
 
-
-
 ```java
 public Query select(IGet ...select ) {
     List<Select> selectList = Arrays.stream(select).map(a -> {
@@ -63,7 +65,6 @@ public Query select(IGet ...select ) {
 
 
 ```java
-
 public static SerializedLambda getSerializedLambda(Serializable lambda) {
     SerializedLambda serializedLambda = null;
     try {
@@ -79,6 +80,55 @@ public static SerializedLambda getSerializedLambda(Serializable lambda) {
         e.printStackTrace();
     }
     return serializedLambda;
+}
+```
+
+
+
+我在这定义了一个ISql接口，同时定义了一个方法toSql 来获取子类生成的sql片段
+
+```java
+public interface ISql {
+    String toSql();
+}
+```
+
+
+
+接下来是一个抽象类，这个抽象类，定义了表名和字段名。但是toSql方法是抽象方法，具体的实现交给子类去实现。
+
+```java
+public abstract class IStep implements ISql, SQLConstant {
+
+    protected String column;
+
+    protected String table;
+
+    public IStep(String column, String table) {
+        this.column = column;
+        this.table = table;
+    }
+
+    @Override
+    public abstract String toSql();
+}
+```
+
+
+
+这个是具体的Select子类。实现很简单。
+
+```java
+public class Select extends IStep{
+    
+    public Select(String column, String table) {
+        super(column, table);
+    }
+
+    @Override
+    public String toSql() {
+        return table + "." + column;
+    }
 }
 ```
 
