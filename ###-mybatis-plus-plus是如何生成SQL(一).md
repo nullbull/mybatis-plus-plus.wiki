@@ -1,3 +1,6 @@
+## mybatis-plus-plus是如何生成SQL(-)
+### mybatis-plus-plus如何获取查询的表名、列名
+
 按照使用mybatis-plus的使用方式，定义了一个Query对象，这个对象构造器需要传一个Class对象，这个Class就是后面返回结果的类型，同时，如果没有指定查询column，就会按照这个Class所有的field进行查询。同时需要指出，如果是多表查询的结果对象，需要在每个字段上使用@TableName指定表名。
 
 
