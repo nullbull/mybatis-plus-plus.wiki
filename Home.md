@@ -5,9 +5,9 @@ Welcome to the mybatis-plus-plus wiki!
 ### mybatis-plus是如何生成SQL
 
 ​	对Mybatis有一些了解的同学一定知道，对于Mapper的每个接口，Mybatis都会生成一个MappedStatement，
-保存解析xml生成的SqlNode节点，在生成BoundSql过程中就会处理这些SqlNode节点，拼接成我们预执行的Sql
+保存解析xml生成的SqlNode节点，在生成BoundSql过程中就会处理这些SqlNode节点，拼接成我们预执行的Sqlraw
 
-![image-20200923152006109](C:\Users\niuzhenhao\AppData\Roaming\Typora\typora-user-images\image-20200923152006109.png)
+![image-20200923152006109](https://github.com/nullbull/picture/raw/master/image-20200923154024024.png)
 
 具体代码可以查看mybatis源码 MappedStatement#getBoundSql, DynamicSqlSource#getBoundSql, MixedSqlNode#apply
 
