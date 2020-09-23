@@ -1,6 +1,3 @@
-## mybatis-plus-plus是如何生成SQL(一)
-
-
 
 ### mybatis-plus-plus如何获取查询的表名、列名
 
@@ -133,4 +130,4 @@ public class Select extends IStep{
 ```
 
 
-
+这里就介绍完了mybatis-plus-plus如何生成查询范围select， 接下来我将跟大家分享下如何生成查询条件
